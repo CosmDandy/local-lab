@@ -68,6 +68,22 @@ layout:
       style: row
       columns: 3
       header: false
+      Grafana Column:
+        style: row
+        columns: 1
+        header: false
+        Dashboards:
+          style: row
+          columns: 2
+          header: false
+      Internal Status Column:
+        style: row
+        columns: 1
+        header: false
+      External Status Column:
+        style: row
+        columns: 1
+        header: false
   Kubernetes Infrastructure:
     tab: Infrastucture
     style: row

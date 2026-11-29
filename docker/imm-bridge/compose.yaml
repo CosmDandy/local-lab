@@ -7,7 +7,7 @@
 #
 # Runs on the workstation, not on a cluster node: it needs a route to the home subnet.
 #
-#   cd docker/imm-bridge && docker compose up -d
+#   cd docker && sops exec-env homepage/secrets.sops.yaml 'docker compose up -d'
 #
 # Open http://127.0.0.1:8070/
 services:
@@ -17,13 +17,17 @@ services:
     restart: unless-stopped
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - imm-cache:/var/cache/nginx/bmc
     ports:
       # Loopback only. This proxy carries no authentication of its own — anything it exposes
       # is the BMC's own login page, and the BMC is the machine's out-of-band root.
       - "127.0.0.1:8070:8070"
     networks:
-      - default
+      - imm
+
+volumes:
+  imm-cache:
 
 networks:
-  default:
+  imm:
     driver: bridge

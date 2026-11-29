@@ -1,0 +1,7 @@
+---
+name: homepage-stack
+
+include:
+  - homepage/compose.yaml
+  - ilo-bridge/compose.yaml
+  - imm-bridge/compose.yaml

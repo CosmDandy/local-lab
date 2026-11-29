@@ -108,6 +108,7 @@ local-lab/
 │       └── apps/               # пусто (Home Assistant — отдельная HAOS VM)
 │
 ├── docker/                      # Сервисы вне Kubernetes — папка на сервис
+│   ├── compose.yaml             #   homepage-stack: include трёх самостоятельных блоков
 │   ├── homepage/                #   дашборд: compose.yaml + config/ + secrets.sops.yaml
 │   ├── imm-bridge/              #   доступ к IMM сервера pve-local-l-01
 │   └── ilo-bridge/              #   доступ к iLO сервера pve-local-l-02

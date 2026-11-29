@@ -11,12 +11,15 @@ read-only `PVEAuditor` role.
 encrypted in `../secrets.sops.yaml` and are injected at startup:
 
 ```bash
-cd docker/homepage
-sops exec-env secrets.sops.yaml 'docker compose up -d'
+cd docker
+sops exec-env homepage/secrets.sops.yaml 'docker compose up -d'
 ```
 
 Starting the stack without them fails immediately — the compose file marks each variable
 required, so a dashboard never comes up with silently broken widgets.
+
+The root `docker/compose.yaml` includes this block in `homepage-stack` alongside the
+independent iLO and IMM blocks. See `docker/README.md` for stack and per-block commands.
 
 ### How the tokens were created
 
@@ -49,10 +52,13 @@ sops docker/homepage/secrets.sops.yaml
 | pve-kvt-l-01 | https://192.168.20.151:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
 | pve-kvt-l-02 | https://192.168.20.152:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
 | pve-kvt-l-03 | https://192.168.20.153:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
-| pve-local-l-01 | https://10.0.1.101:8006/ | `HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN` |
 | pve-local-l-02 | https://192.168.20.154:8006/ | `HOMEPAGE_VAR_PVE_LOCAL_L_02_TOKEN` |
 
 The three KVT nodes form one cluster and share a single token.
+
+`pve-local-l-01` is routinely powered off. Its card keeps the Proxmox UI link
+and uses an ICMP reachability indicator instead of the HTTPS monitor and
+metrics widget. ICMP does not verify that the Proxmox API is up.
 
 ### Widget shape in services.yaml
 
@@ -65,11 +71,26 @@ widget:
     node: <node-name>
 ```
 
+## Local Icons
+
+`services.yaml` and `bookmarks.yaml` use `/icons/<file>`. Put new icons in
+`../icons/`, which Compose mounts read-only at `/app/public/icons`. Keep PNGs
+at or below 96 px on their longest side.
+
+Sources: [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) for
+service and dashboard logos, [Simple Icons](https://simpleicons.org/) (CC0) for
+brand SVGs, and [Material Design Icons](https://pictogrammers.com/library/mdi/)
+(Apache 2.0) for `server-network.svg`. The SVGs use the configured brand colors
+or the slate gradient. The other icons are favicons from their respective sites;
+Beget's was sourced through Google's favicon cache because its original URL
+returned HTTP 403. See `../LICENSE-icons-Apache-2.0` for the Apache license.
+
 ## Custom Styling
 
-Custom CSS (`custom.css`) and JS (`custom.js`) add:
-- Dot pattern background overlay
-- Gradient glow effect (center)
-- Glass-style backdrop blur on service cards
-- Hover glow effect on cards
+Custom CSS (`custom.css`) provides:
+- Dot pattern and soft gradient background, rendered by CSS before hydration without a blur filter
+- Glass-style backdrop blur with rounded hover borders: 16px on service cards, 8px on bookmarks
+- Hover glow effect on cards and bookmarks
+- Gentle opacity pulse and radial glow on healthy site-monitor and ping dots only
 - Active tab highlighting
+- Keyboard focus outlines and reduced-motion support for custom effects

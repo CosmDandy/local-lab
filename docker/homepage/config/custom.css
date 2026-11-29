@@ -8,32 +8,97 @@ div[id="page_container"] {
     background-color: #000 !important;
 }
 
-.dots-overlay {
+#page_wrapper {
+    isolation: isolate;
+}
+
+/* Render with the first stylesheet, without waiting for custom.js or a blur pass. */
+#page_wrapper::before {
+    content: "";
     position: fixed;
     inset: 0;
-    background-image: radial-gradient(circle, rgba(147, 161, 161, 0.25) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image:
+        radial-gradient(circle, rgba(147, 161, 161, 0.25) 1px, transparent 1px),
+        radial-gradient(ellipse at 35% 65%, rgba(255, 50, 100, 0.13), transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(120, 40, 220, 0.08), transparent 55%),
+        radial-gradient(ellipse at 70% 38%, rgba(0, 220, 255, 0.14), transparent 55%);
+    background-size: 24px 24px, auto, auto, auto;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
 }
 
 /* Service cards & bookmarks */
 .service-card,
-a:has(> .bookmark-icon) {
-    transition: all 0.3s ease !important;
+.bookmark > a {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease !important;
     backdrop-filter: blur(1px) !important;
     -webkit-backdrop-filter: blur(1px) !important;
     border: 1px solid rgba(147, 161, 161, 0.08) !important;
     border-top-color: rgba(147, 161, 161, 0.14) !important;
     border-radius: 16px !important;
+    overflow: hidden;
+}
+
+.bookmark > a {
+    border-radius: 8px !important;
 }
 
 .service-card:hover,
-a:has(> .bookmark-icon):hover {
+.bookmark > a:hover {
     border-color: rgba(147, 161, 161, 0.2) !important;
     box-shadow:
         0 0 15px rgba(42, 161, 152, 0.15),
         0 0 40px rgba(42, 161, 152, 0.08) !important;
+}
+
+.bookmark > a:focus-visible,
+.service-card a:focus-visible {
+    outline: 2px solid rgba(42, 161, 152, 0.8);
+    outline-offset: -2px;
+    border-radius: inherit;
+}
+
+.service-tag :is(.site-monitor-status, .ping-status) > .bg-emerald-500 {
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+    animation: status-breathe 3.6s ease-in-out infinite;
+}
+
+.service-tag :is(.site-monitor-status, .ping-status) > .bg-emerald-500::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes status-breathe {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+#bookmarks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#bookmarks > .bookmark-group {
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    #bookmarks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    #bookmarks {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 /* Transparent bookmark icon container */
@@ -46,7 +111,7 @@ a:has(> .bookmark-icon):hover {
 
 /* Tabs */
 button[role="tab"] {
-    transition: all 0.3s ease !important;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease !important;
     backdrop-filter: blur(1px) !important;
     -webkit-backdrop-filter: blur(1px) !important;
     border: 1px solid transparent !important;
@@ -73,21 +138,16 @@ button[aria-expanded="false"] .service-group-icon {
     opacity: 0.4 !important;
 }
 
-.glow-overlay {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60vw;
-    height: 60vh;
-    border-radius: 80px;
-    background: linear-gradient(45deg,
-            rgba(255, 50, 100, 0.45) 0%,
-            rgba(255, 80, 150, 0.30) 25%,
-            rgba(120, 40, 220, 0.18) 50%,
-            rgba(0, 220, 255, 0.30) 75%,
-            rgba(0, 255, 255, 0.45) 100%);
-    filter: blur(160px);
-    pointer-events: none;
-    z-index: 0;
+@media (prefers-reduced-motion: reduce) {
+    .service-tag :is(.site-monitor-status, .ping-status) > .bg-emerald-500 {
+        animation: none;
+    }
+
+    .service-card,
+    .bookmark > a,
+    button[role="tab"],
+    .service-group-name,
+    .service-group-icon {
+        transition: none !important;
+    }
 }
