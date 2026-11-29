@@ -1,0 +1,250 @@
+server:
+  assets-path: /app/assets
+
+branding:
+  app-name: CosmDandy
+  logo-text: CD
+
+theme:
+  background-color: 225 20 5
+  primary-color: 175 55 62
+  positive-color: 160 50 60
+  negative-color: 345 75 68
+  contrast-multiplier: 1.1
+  custom-css-file: /assets/custom.css
+
+pages:
+  - name: Home
+    slug: home
+    columns:
+      - size: small
+        widgets:
+          - type: clock
+            title: Hi, CosmDandy
+            hour-format: 24h
+            timezones:
+              - timezone: Europe/Moscow
+                label: Home
+          - type: weather
+            location: Kaluga, Russia
+            units: metric
+            hour-format: 24h
+          - type: bookmarks
+            title: AI
+            groups:
+              - links:
+                  - title: Artificial Analysis
+                    url: https://artificialanalysis.ai/models
+                  - title: Hugging Face
+                    url: https://huggingface.co/
+                  - title: Claude
+                    url: https://claude.ai/new
+                  - title: Claude Console
+                    url: https://platform.claude.com/dashboard
+                  - title: ChatGPT
+                    url: https://chatgpt.com/
+                  - title: Qwen
+                    url: https://chat.qwen.ai/
+                  - title: Grok
+                    url: https://grok.com/
+      - size: full
+        widgets:
+          - type: search
+            search-engine: duckduckgo
+            new-tab: true
+          - type: rss
+            title: Self-hosting · selfh.st
+            limit: 8
+            collapse-after: 5
+            feeds:
+              - url: https://selfh.st/rss/
+                title: selfh.st
+          - type: rss
+            title: Hacker News
+            limit: 12
+            collapse-after: 7
+            feeds:
+              - url: https://news.ycombinator.com/rss
+                title: Hacker News
+          - type: monitor
+            title: Lab Services
+            cache: 5m
+            sites:
+              - title: Jellyfin
+                url: https://jellyfin.cosmdandy.ru/
+              - title: Photoprism
+                url: https://photoprism.cosmdandy.ru/
+              - title: Paperless
+                url: https://paperless.cosmdandy.ru/
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: Personal
+            groups:
+              - links:
+                  - title: LinkedIn
+                    url: https://www.linkedin.com/
+                  - title: MonkeyType
+                    url: https://monkeytype.com
+                  - title: Portfolio
+                    url: https://cosmdandy.dev/
+                  - title: X-Studio
+                    url: https://x-studio-music.ru/
+                  - title: Keymap Editor
+                    url: https://nickcoutsos.github.io/keymap-editor/
+          - type: monitor
+            title: Provider Status
+            cache: 10m
+            sites:
+              - title: Claude Status
+                url: https://status.claude.com/
+              - title: Github Status
+                url: https://www.githubstatus.com/
+          - type: bookmarks
+            title: Dashboards
+            groups:
+              - links:
+                  - title: Original Homepage
+                    url: http://localhost:3000/
+
+  - name: Infrastructure
+    slug: infrastructure
+    columns:
+      - size: small
+        widgets:
+          - type: bookmarks
+            title: Cloud
+            groups:
+              - links:
+                  - title: HostHatch
+                    url: https://cloud.hosthatch.com/servers
+                  - title: Misaka Network
+                    url: https://app.misaka.io/iaas/vm/
+                  - title: Hetzner
+                    url: https://console.hetzner.com/projects
+                  - title: Vultr
+                    url: https://console.vultr.com/getstarted/
+                  - title: MivoCloud
+                    url: https://clients.mivocloud.com/clientarea.php
+                  - title: AWS
+                    url: https://console.aws.amazon.com/
+                  - title: Oracle Cloud
+                    url: https://cloud.oracle.com/
+          - type: bookmarks
+            title: Infra Tools
+            groups:
+              - links:
+                  - title: Github
+                    url: https://github.com/CosmDandy?tab=repositories
+                  - title: HCP Terraform
+                    url: https://app.terraform.io/app/CosmDandy
+                  - title: Cloudflare
+                    url: https://dash.cloudflare.com/
+                  - title: Cloudflare Speed
+                    url: https://speed.cloudflare.com/
+                  - title: Cloudflare Radar
+                    url: https://radar.cloudflare.com/
+                  - title: Beget
+                    url: https://cp.beget.com/domains
+                  - title: Colab
+                    url: https://colab.google/
+      - size: full
+        widgets:
+          - $include: proxmox.yml
+          - $include: gatus.yml
+          - type: monitor
+            title: Hypervisors
+            cache: 5m
+            sites:
+              - title: pve-kvt-l-01
+                url: https://192.168.20.151:8006/
+                allow-insecure: true
+              - title: pve-kvt-l-02
+                url: https://192.168.20.152:8006/
+                allow-insecure: true
+              - title: pve-kvt-l-03
+                url: https://192.168.20.153:8006/
+                allow-insecure: true
+              - title: pve-local-l-01
+                url: https://10.0.1.101:8006/
+                allow-insecure: true
+              - title: pve-local-l-02
+                url: https://192.168.20.154:8006/
+                allow-insecure: true
+          - type: monitor
+            title: Cloud Lab · HTTP reachability
+            cache: 5m
+            sites:
+              - title: Pocket ID
+                url: https://oidc.cosmdandy.dev/
+              - title: Remnawave
+                url: https://vpn.cosmdandy.dev/dashboard/management/nodes
+                check-url: https://vpn.cosmdandy.dev/
+              - title: Headscale
+                url: https://mesh.cosmdandy.dev/admin/machines
+                check-url: https://mesh.cosmdandy.dev/
+              - title: Traefik
+                url: https://traefik.cosmdandy.dev/dashboard/
+                check-url: https://traefik.cosmdandy.dev/
+          - type: monitor
+            title: Monitoring
+            cache: 5m
+            sites:
+              - title: Grafana
+                url: https://grafana.cosmdandy.dev/dashboards
+                check-url: https://grafana.cosmdandy.dev/
+              - title: Private Status Panel
+                url: https://status.cosmdandy.dev/
+              - title: Public Status Panel
+                url: https://status.vpn.cosmdandy.dev/
+                check-url: https://status.vpn.cosmdandy.dev/api/v1/endpoints/statuses
+      - size: small
+        widgets:
+          - type: server-stats
+            title: OrbStack Linux VM · Not macOS
+            servers:
+              - type: local
+                name: Glance container / Linux VM
+                hide-mountpoints-by-default: true
+          - type: html
+            title: Grafana · Open securely
+            source: |
+              <div class="widget-content padding-widget">
+                <p class="color-highlight size-h4">Grafana · Embedding blocked</p>
+                <p class="color-subdue margin-top-10">Login required · X-Frame-Options: DENY. No iframe is loaded.</p>
+                <p class="margin-top-10"><a class="color-primary" href="https://grafana.cosmdandy.dev/d/remnawave-health" target="_blank" rel="noopener noreferrer">Open Nodes dashboard ↗</a></p>
+              </div>
+          - type: html
+            title: API access notes
+            source: |
+              <div class="widget-content padding-widget">
+                <p class="color-highlight size-h4">API access &amp; metric scope</p>
+                <p class="color-subdue margin-top-10">Private Gatus / Remnawave: HTTP 401, no read-only credentials. Public Gatus checks are not VPN traffic counters.</p>
+                <p class="color-subdue margin-top-10">Server Stats reads Linux /proc inside OrbStack, not the Mac. Remote stats need an agent; none are installed. Disk usage is unavailable in this container.</p>
+                <p class="color-subdue margin-top-10">Local 01: no route to 10.0.1.101 from this Mac; Docker API checks time out. No zero metrics substituted.</p>
+              </div>
+          - type: bookmarks
+            title: Grafana Dashboards
+            groups:
+              - links:
+                  - title: VPN · Traffic & Quality
+                    url: https://grafana.cosmdandy.dev/d/vpn-traffic-quality/vpn-c2b7-traffic-and-quality?orgId=1&from=now-7d&to=now&timezone=browser&var-node=$__all
+                  - title: Nodes · Remnawave Health
+                    url: https://grafana.cosmdandy.dev/d/remnawave-health
+          - type: monitor
+            title: Hardware Management
+            cache: 5m
+            sites:
+              - title: IMM · Local 01
+                url: http://localhost:8070/
+                check-url: https://10.0.1.100/
+                allow-insecure: true
+              - title: iLO · Local 02
+                url: http://127.0.0.1:8443/
+                check-url: https://192.168.20.209/
+                allow-insecure: true
+          - type: html
+            title: About Status Checks
+            source: |
+              <p class="color-subdue">Checks run from Docker, not your browser. An error can mean VPN, routing, or authentication is required; it does not prove a service is down.</p>
+              <p class="color-subdue margin-top-10">IMM and iLO links open local bridges on this workstation; their checks target the hardware management addresses.</p>

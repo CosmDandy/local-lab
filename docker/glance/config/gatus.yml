@@ -1,0 +1,36 @@
+- type: custom-api
+  title: Gatus · Public VPN checks
+  title-url: https://status.vpn.cosmdandy.dev/
+  cache: 1m
+  url: https://status.vpn.cosmdandy.dev/api/v1/endpoints/statuses
+  template: |
+    {{ if eq .Response.StatusCode 200 }}
+    {{ $up := 0 }}{{ $down := 0 }}{{ $unknown := 0 }}{{ $checks := 0 }}{{ $successful := 0 }}
+    {{ range .JSON.Array "" }}
+      {{ $results := sortByTime "timestamp" "rfc3339" "asc" (.Array "results") }}
+      {{ range $results }}{{ $checks = add $checks 1 }}{{ if .Bool "success" }}{{ $successful = add $successful 1 }}{{ end }}{{ end }}
+      {{ if gt (len $results) 0 }}
+        {{ if (index $results (sub (len $results) 1)).Bool "success" }}{{ $up = add $up 1 }}{{ else }}{{ $down = add $down 1 }}{{ end }}
+      {{ else }}{{ $unknown = add $unknown 1 }}{{ end }}
+    {{ end }}
+    <div class="metric-grid text-center">
+      <div><div class="color-positive size-h3">{{ $up }}</div><div class="size-h6">LAST CHECK UP</div></div>
+      <div><div class="color-negative size-h3">{{ $down }}</div><div class="size-h6">LAST CHECK DOWN</div></div>
+      <div><div class="color-highlight size-h3">{{ if gt $checks 0 }}{{ div (mul ($successful | toFloat) 100.0) ($checks | toFloat) | printf "%.1f" }}%{{ else }}N/A{{ end }}</div><div class="size-h6">RETAINED CHECKS</div></div>
+    </div>
+    {{ if gt $unknown 0 }}<p class="color-subdue margin-top-10">{{ $unknown }} endpoints without results</p>{{ end }}
+    <ul class="list list-gap-10 margin-top-15 collapsible-container" data-collapse-after="5">
+    {{ range .JSON.Array "" }}
+      {{ $results := sortByTime "timestamp" "rfc3339" "asc" (.Array "results") }}
+      <li>
+        <div class="flex justify-between gap-10"><span class="color-highlight">{{ .String "name" }}</span>
+        {{ if gt (len $results) 0 }}
+          {{ $last := index $results (sub (len $results) 1) }}
+          <span class="{{ if $last.Bool "success" }}color-positive{{ else }}color-negative{{ end }}">{{ if $last.Bool "success" }}UP{{ else }}DOWN{{ end }}</span></div>
+          <div class="size-h6 color-subdue">Last check <span {{ $last.String "timestamp" | parseTime "rfc3339" | toRelativeTime }}></span>{{ if $last.Exists "duration" }} · {{ div ($last.Float "duration") 1000000 | printf "%.0f" }} ms{{ end }}</div>
+        {{ else }}<span class="color-subdue">NO DATA</span></div>{{ end }}
+      </li>
+    {{ else }}<li class="color-subdue">No endpoints returned.</li>{{ end }}
+    </ul>
+    <p class="size-h6 color-subdue margin-top-10">History: {{ $checks }} retained checks, not a fixed uptime window. Last-check times expose stale data.</p>
+    {{ else }}<p class="color-negative">Gatus API unavailable (HTTP {{ .Response.StatusCode }}).</p>{{ end }}

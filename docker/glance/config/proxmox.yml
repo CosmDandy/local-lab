@@ -1,0 +1,53 @@
+- type: custom-api
+  title: Proxmox · KVT cluster
+  title-url: https://192.168.20.151:8006/
+  cache: 1m
+  url: https://192.168.20.151:8006/api2/json/cluster/resources
+  allow-insecure: true
+  headers:
+    Accept: application/json
+    Authorization: PVEAPIToken=api@pve!homepage=${HOMEPAGE_VAR_PVE_KVT_TOKEN}
+  template: &proxmox-template |
+    {{ if and (eq .Response.StatusCode 200) (.JSON.Exists "data") }}
+    {{ $guests := .JSON.Array "data.#(type==qemu)#" }}
+    {{ $containers := .JSON.Array "data.#(type==lxc)#" }}
+    <ul class="list list-gap-14">
+    {{ range sortByString "node" "asc" (.JSON.Array "data.#(type==node)#") }}
+      {{ $node := .String "node" }}
+      <li>
+        <div class="flex justify-between gap-10"><span class="color-highlight">{{ $node }}</span><span>{{ .String "status" }}</span></div>
+        {{ if and (eq (.String "status") "online") (.Exists "cpu") (.Exists "mem") (gt (.Float "maxmem") 0.0) }}
+        <div class="metric-grid margin-top-10">
+          <div><div class="color-highlight size-h3">{{ mul (.Float "cpu") 100 | printf "%.1f" }}%</div><div class="size-h6">CPU</div></div>
+          <div><div class="color-highlight size-h3">{{ mul (div (.Float "mem") (.Float "maxmem")) 100 | printf "%.1f" }}%</div><div class="size-h6">RAM</div></div>
+          {{ $total := 0 }}{{ $running := 0 }}
+          {{ range $guests }}{{ if eq (.String "node") $node }}{{ $total = add $total 1 }}{{ if eq (.String "status") "running" }}{{ $running = add $running 1 }}{{ end }}{{ end }}{{ end }}
+          <div><div class="color-highlight size-h3">{{ $running }}/{{ $total }}</div><div class="size-h6">VMs RUNNING</div></div>
+        </div>
+        <p class="size-h6 color-subdue margin-top-5">RAM {{ div (.Float "mem") 1073741824 | printf "%.1f" }} / {{ div (.Float "maxmem") 1073741824 | printf "%.1f" }} GiB</p>
+        {{ else }}<p class="color-negative margin-top-10">Node metrics unavailable</p>{{ end }}
+      </li>
+    {{ else }}<li class="color-negative">No visible nodes; check API permissions.</li>{{ end }}
+    </ul>
+    <p class="size-h6 color-subdue margin-top-10">Visible guests: {{ len $guests }} VMs · {{ len $containers }} LXCs. API permission scope applies.</p>
+    {{ else }}<p class="color-negative">Proxmox API unavailable (HTTP {{ .Response.StatusCode }}). Check token permissions and VPN routing.</p>{{ end }}
+- type: custom-api
+  title: Proxmox · Local 01
+  title-url: https://10.0.1.101:8006/
+  cache: 1m
+  url: https://10.0.1.101:8006/api2/json/cluster/resources
+  allow-insecure: true
+  headers:
+    Accept: application/json
+    Authorization: PVEAPIToken=api@pve!homepage=${HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN}
+  template: *proxmox-template
+- type: custom-api
+  title: Proxmox · Local 02
+  title-url: https://192.168.20.154:8006/
+  cache: 1m
+  url: https://192.168.20.154:8006/api2/json/cluster/resources
+  allow-insecure: true
+  headers:
+    Accept: application/json
+    Authorization: PVEAPIToken=api@pve!homepage=${HOMEPAGE_VAR_PVE_LOCAL_L_02_TOKEN}
+  template: *proxmox-template

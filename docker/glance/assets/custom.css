@@ -1,0 +1,36 @@
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 10%, hsl(330 75% 55% / 0.06), transparent 45%),
+    radial-gradient(ellipse at 85% 25%, hsl(180 75% 50% / 0.05), transparent 45%);
+  background-attachment: fixed;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.widget-content {
+  border-radius: 14px;
+}
+
+.widget-content:hover {
+  border-color: hsl(175 45% 60% / 0.25);
+  box-shadow: 0 0 24px hsl(175 60% 45% / 0.05);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .bookmarks-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}

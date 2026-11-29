@@ -1,0 +1,18 @@
+name: local-glance
+
+services:
+  glance:
+    image: glanceapp/glance:v0.8.7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - ./config:/app/config:ro
+      - ./assets:/app/assets:ro
+    environment:
+      TZ: Europe/Moscow
+      HOMEPAGE_VAR_PVE_KVT_TOKEN: ${HOMEPAGE_VAR_PVE_KVT_TOKEN:?run via sops exec-env}
+      HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN: ${HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN:?run via sops exec-env}
+      HOMEPAGE_VAR_PVE_LOCAL_L_02_TOKEN: ${HOMEPAGE_VAR_PVE_LOCAL_L_02_TOKEN:?run via sops exec-env}
+    security_opt:
+      - no-new-privileges:true
