@@ -14,14 +14,14 @@
         - abbr: CL
           icon: /icons/claude.svg
           href: https://claude.ai/new
-    - Claude Console:
-        - abbr: CA
-          icon: /icons/claude.svg
-          href: https://platform.claude.com/dashboard
     - ChatGPT:
         - abbr: CG
           icon: /icons/openai-light.png
           href: https://chatgpt.com/
+    - Codex Resets:
+        - abbr: CR
+          icon: /icons/when-resets.svg
+          href: https://whenresets.cc/codex/
     - Qwen:
         - abbr: QW
           icon: /icons/qwen.png
@@ -35,6 +35,10 @@
         - abbr: HH
           icon: /icons/hosthatch.svg
           href: https://cloud.hosthatch.com/servers
+    - Servury:
+        - abbr: SV
+          icon: /icons/servury.png
+          href: https://servury.com/dashboard/
     - Misaka Network:
         - abbr: MN
           icon: /icons/misaka-network.ico

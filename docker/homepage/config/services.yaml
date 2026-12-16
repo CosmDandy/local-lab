@@ -41,8 +41,14 @@
             - pve-local-l-01:
                 icon: /icons/proxmox.png
                 href: https://10.0.1.101:8006/
-                # This node is routinely powered off; avoid waiting on HTTPS or the API.
                 ping: 10.0.1.101
+                widget:
+                  type: proxmox
+                  url: https://10.0.1.101:8006/
+                  username: api@pve!homepage
+                  password: {{HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN}}
+                  node: pve-local-l-01
+                  fields: ["vms", "resources.cpu", "resources.mem"]
             - IMM:
                 icon: /icons/server-network.svg
                 href: http://localhost:8070/

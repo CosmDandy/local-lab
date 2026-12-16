@@ -43,6 +43,10 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(set(services[name]["networks"]), {network})
         self.assertNotIn("depends_on", services["homepage"])
         self.assertEqual(
+            services["homepage"]["environment"]["HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN"],
+            "test-placeholder",
+        )
+        self.assertEqual(
             services["homepage"]["post_start"][0]["command"],
             ["sh", "/usr/local/bin/revalidate-config"],
         )

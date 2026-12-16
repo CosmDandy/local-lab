@@ -52,13 +52,15 @@ sops docker/homepage/secrets.sops.yaml
 | pve-kvt-l-01 | https://192.168.20.151:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
 | pve-kvt-l-02 | https://192.168.20.152:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
 | pve-kvt-l-03 | https://192.168.20.153:8006/ | `HOMEPAGE_VAR_PVE_KVT_TOKEN` |
+| pve-local-l-01 | https://10.0.1.101:8006/ | `HOMEPAGE_VAR_PVE_LOCAL_L_01_TOKEN` |
 | pve-local-l-02 | https://192.168.20.154:8006/ | `HOMEPAGE_VAR_PVE_LOCAL_L_02_TOKEN` |
 
 The three KVT nodes form one cluster and share a single token.
 
-`pve-local-l-01` is routinely powered off. Its card keeps the Proxmox UI link
-and uses an ICMP reachability indicator instead of the HTTPS monitor and
-metrics widget. ICMP does not verify that the Proxmox API is up.
+`pve-local-l-01` is routinely powered off. Its card uses ICMP for reachability
+and the Proxmox API for VM, CPU, and RAM metrics. ICMP does not verify that the
+API is up. On API error, the widget shows muted dashes; click the row or focus
+it and press Enter to open Homepage’s native error details.
 
 ### Widget shape in services.yaml
 
@@ -75,7 +77,8 @@ widget:
 
 `services.yaml` and `bookmarks.yaml` use `/icons/<file>`. Put new icons in
 `../icons/`, which Compose mounts read-only at `/app/public/icons`. Keep PNGs
-at or below 96 px on their longest side.
+at or below 96 px on their longest side. Restart Homepage after adding a new
+icon path; the running server can return 404 for files added after startup.
 
 Sources: [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) for
 service and dashboard logos, [Simple Icons](https://simpleicons.org/) (CC0) for
@@ -84,6 +87,9 @@ brand SVGs, and [Material Design Icons](https://pictogrammers.com/library/mdi/)
 or the slate gradient. The other icons are favicons from their respective sites;
 Beget's was sourced through Google's favicon cache because its original URL
 returned HTTP 403. See `../LICENSE-icons-Apache-2.0` for the Apache license.
+The [When Resets favicon](https://whenresets.cc/favicon.svg) and the
+transparent PNG from the [Servury favicon](https://servury.com/assets/img/favicon.ico)
+are from their respective sites.
 
 ## Custom Styling
 

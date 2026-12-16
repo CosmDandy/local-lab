@@ -80,6 +80,74 @@ div[id="page_container"] {
     50% { opacity: 1; }
 }
 
+.service-card:has(.service-title-text[href$=":8006/"]) {
+    --proxmox-metric-background: rgb(148 163 184 / 0.1);
+
+    & .service-block {
+        background-color: var(--proxmox-metric-background);
+    }
+}
+
+/* Replace the error banner, not the native disclosure, for this frequently offline node. */
+.service-card:has(.service-title-text[href="https://10.0.1.101:8006/"]) > details > summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    position: relative;
+    padding: 0;
+    background: transparent;
+    color: #aab4c3;
+    outline-offset: 2px;
+
+    &::before,
+    &::after,
+    & > div::before {
+        display: block;
+        padding: 0.25rem;
+        border-radius: 0.375rem;
+        background-color: var(--proxmox-metric-background);
+        white-space: pre-line;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.125rem;
+    }
+
+    &::before {
+        content: "—\A VMs";
+    }
+
+    & > div {
+        display: block;
+        font-size: 0;
+        line-height: 0;
+    }
+
+    & > div::before {
+        content: "—\A CPU";
+    }
+
+    &::after {
+        content: "—\A RAM";
+    }
+
+    & svg {
+        position: absolute;
+        top: 0.125rem;
+        right: 0.125rem;
+        width: 0.875rem;
+        height: 0.875rem;
+        margin: 0;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: color 0.18s ease;
+        }
+    }
+
+    &:is(:hover, :focus-visible) svg {
+        color: #fbbf24;
+    }
+}
+
 #bookmarks {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
