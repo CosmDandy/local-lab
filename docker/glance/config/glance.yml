@@ -117,7 +117,7 @@ pages:
             groups:
               - links:
                   - title: HostHatch
-                    url: https://console.hosthatch.com/projects
+                    url: https://console.hosthatch.com/projects/default-71261/servers/
                   - title: Misaka Network
                     url: https://app.misaka.io/iaas/vm/
                   - title: Hetzner

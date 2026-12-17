@@ -34,7 +34,7 @@
     - HostHatch:
         - abbr: HH
           icon: /icons/hosthatch.svg
-          href: https://console.hosthatch.com/projects
+          href: https://console.hosthatch.com/projects/default-71261/servers/
     - Servury:
         - abbr: SV
           icon: /icons/servury.png
